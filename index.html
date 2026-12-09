@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Перезагрузка — ремонт техники в Санкт-Петербурге</title>
+<style>
+/* ЦВЕТА ДЛЯ СВЕТЛОЙ ТЕМЫ (по умолчанию) */
+:root {
+  --primary: #1f6feb;
+  --primary-dark: #1652b8;
+  --text: #1a1a1a;
+  --muted: #555;
+  --bg: #ffffff;
+  --bg-alt: #f4f7fb;
+  --card-bg: #ffffff;
+  --border: #e6e6e6;
+  --footer-bg: #111;
+  --footer-text: #ccc;
+  --radius: 12px;
+  --container: 1100px;
+}
+
+/* ЦВЕТА ДЛЯ ТЁМНОЙ ТЕМЫ */
+html.dark-theme {
+  --primary: #58a6ff;
+  --primary-dark: #79b8ff;
+  --text: #e6edf3;
+  --muted: #8b949e;
+  --bg: #0d1117;
+  --bg-alt: #161b22;
+  --card-bg: #21262d;
+  --border: #30363d;
+  --footer-bg: #010409;
+  --footer-text: #8b949e;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  color: var(--text);
+  background: var(--bg);
+  line-height: 1.6;
+  transition: background-color 0.3s, color 0.3s;
+}
+
+.container { max-width: var(--container); margin: 0 auto; padding: 0 20px; }
+
+/* ШАПКА */
+.header {
+  position: sticky; top: 0; background: var(--bg);
+  border-bottom: 1px solid var(--border); z-index: 100;
+  transition: background-color 0.3s, border-color 0.3s;
+}
+.header__inner {
+  display: flex; align-items: center; justify-content: space-between;
+  gap: 16px; padding: 14px 20px;
+}
+.logo {
+  display: flex; align-items: center; gap: 10px; font-weight: 700;
+  font-size: 1.15rem; color: var(--primary); text-decoration: none;
+}
+.logo__icon {
+  flex-shrink: 0; /* Чтобы иконка не сжималась */
+}
+.nav__list { display: flex; gap: 20px; list-style: none; }
+.nav__list a {
+  color: var(--text); text-decoration: none; font-weight: 500;
+  padding: 6px 4px; border-bottom: 2px solid transparent; transition: color .2s, border-color .2s;
+}
+.nav__list a:hover { color: var(--primary); border-color: var(--primary); }
+
+/* ПЕРЕКЛЮЧАТЕЛЬ ТЕМЫ */
+.theme-toggle {
+  background: none; border: 1px solid var(--border); color: var(--text);
+  border-radius: 8px; padding: 6px; cursor: pointer; display: flex;
+  align-items: center; justify-content: center; transition: all 0.2s;
+}
+.theme-toggle:hover { background: var(--bg-alt); }
+.theme-toggle svg { width: 20px; height: 20px; }
+.theme-toggle .moon-icon { display: none; }
+html.dark-theme .theme-toggle .sun-icon { display: none; }
+html.dark-theme .theme-toggle .moon-icon { display: block; }
+
+/* HERO */
+.hero { padding: 60px 0; }
+.hero__inner { display: flex; align-items: center; gap: 40px; }
+.hero__text { flex: 1; }
+.hero__text h1 { font-size: clamp(1.8rem, 4vw, 2.8rem); line-height: 1.2; margin-bottom: 16px; }
+.hero__text p { color: var(--muted); margin-bottom: 24px; max-width: 520px; }
+.hero__image img { width: 100%; max-width: 480px; border-radius: var(--radius); display: block; }
+
+/* КНОПКИ */
+.btn {
+  display: inline-block; background: var(--primary); color: #fff;
+  padding: 12px 24px; border-radius: 8px; text-decoration: none;
+  font-weight: 600; border: none; cursor: pointer; transition: background .2s;
+}
+.btn:hover { background: var(--primary-dark); }
+
+/* СЕКЦИИ */
+.section { padding: 64px 0; transition: background-color 0.3s; }
+.section--alt { background: var(--bg-alt); }
+.section h2 { font-size: clamp(1.5rem, 3vw, 2rem); margin-bottom: 24px; }
+.about__text { max-width: 800px; color: var(--muted); margin-bottom: 32px; }
+
+/* ПРЕИМУЩЕСТВА */
+.features { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 20px; list-style: none; }
+.feature {
+  display: flex; align-items: center; gap: 12px; background: var(--card-bg);
+  padding: 16px; border-radius: var(--radius); border: 1px solid var(--border);
+  color: var(--primary); font-weight: 500; transition: background-color 0.3s, border-color 0.3s;
+}
+.feature span { color: var(--text); }
+
+/* УСЛУГИ */
+.services { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 20px; }
+.card {
+  background: var(--card-bg); padding: 24px; border-radius: var(--radius);
+  border: 1px solid var(--border); transition: transform .2s, box-shadow .2s, background-color 0.3s;
+}
+.card:hover { transform: translateY(-4px); box-shadow: 0 8px 24px rgba(0,0,0,.08); }
+.card h3 { margin-bottom: 8px; color: var(--primary); }
+.card p { color: var(--muted); }
+
+/* ГАЛЕРЕЯ */
+.gallery { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; }
+.gallery img { width: 100%; height: 220px; object-fit: cover; border-radius: var(--radius); display: block; }
+
+/* КОНТАКТЫ */
+.contacts { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: start; }
+.form { display: flex; flex-direction: column; gap: 8px; }
+.form label { font-weight: 500; margin-top: 8px; }
+.form input, .form textarea {
+  padding: 10px 12px; border: 1px solid var(--border); border-radius: 8px;
+  font: inherit; background: var(--bg); color: var(--text); transition: border-color 0.3s, background-color 0.3s;
+}
+.form input:focus, .form textarea:focus { outline: 2px solid var(--primary); border-color: transparent; }
+.form .btn { margin-top: 12px; align-self: flex-start; }
+.form__status { min-height: 1.2em; font-size: .9rem; }
+.form__status.error { color: #f85149; }
+.form__status.success { color: #3fb950; }
+.form__hint { font-size: .9rem; color: var(--muted); margin-bottom: 8px; }
+.contacts__info p { margin-bottom: 10px; }
+.contacts__info a { color: var(--primary); text-decoration: none; }
+.contacts__info a:hover { text-decoration: underline; }
+
+/* ФУТЕР */
+.footer { 
+  background: var(--footer-bg); 
+  color: var(--footer-text); 
+  padding: 48px 0 24px; 
+  transition: background-color 0.3s; 
+  border-top: 1px solid var(--border);
+}
+.footer__inner { 
+  display: grid; 
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); 
+  gap: 32px; 
+}
+.footer__logo { 
+  font-weight: 700; 
+  font-size: 1.2rem; 
+  color: var(--primary); 
+  margin-bottom: 12px;
+}
+.footer__copy { 
+  font-size: 0.9rem; 
+  line-height: 1.5; 
+  color: var(--footer-text); 
+}
+.footer__title { 
+  font-size: 1.1rem; 
+  color: var(--text); 
+  margin-bottom: 16px; 
+}
+html:not(.dark-theme) .footer__title { color: #fff; }
+.footer__links { 
+  list-style: none; 
+  display: flex; 
+  flex-direction: column; 
+  gap: 8px; 
+}
+.footer__links a, .footer__contact a { 
+  color: var(--footer-text); 
+  text-decoration: none; 
+  transition: color 0.2s; 
+}
+.footer__links a:hover, .footer__contact a:hover { 
+  color: var(--primary); 
+}
+.socials { 
+  display: flex; 
+  gap: 12px; 
+}
+.socials a { 
+  color: var(--footer-text); 
+  transition: color .2s; 
+}
+.socials a:hover { 
+  color: #fff; 
+}
+html.dark-theme .socials a:hover { 
+  color: var(--primary); 
+}
+
+/* АДАПТИВНОСТЬ */
+@media (max-width: 860px) {
+  .hero__inner { flex-direction: column; text-align: center; }
+  .hero__text p { margin-left: auto; margin-right: auto; }
+  .contacts { grid-template-columns: 1fr; }
+}
+@media (max-width: 640px) {
+  .header__inner { flex-direction: column; }
+  .nav__list { flex-wrap: wrap; justify-content: center; gap: 12px; }
+  .section { padding: 48px 0; }
+}
+</style>
+</head>
+<body>
+
+<header class="header">
+  <div class="container header__inner">
+    
+    <!-- Логотип -->
+    <a href="#home" class="logo">
+      <svg class="logo__icon" width="28" height="28" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+        <path d="M12 3a9 9 0 1 0 9 9" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/>
+        <path d="M12 3v6l4-3" fill="currentColor"/>
+      </svg>
+      <span>Перезагрузка</span>
+    </a>
+    
+    <!-- Меню -->
+    <nav class="nav" aria-label="Основная навигация">
+      <ul class="nav__list">
+        <li><a href="#home">Главная</a></li>
+        <li><a href="#about">О нас</a></li>
+        <li><a href="#services">Услуги</a></li>
+        <li><a href="#gallery">Работы</a></li>
+        <li><a href="#contacts">Контакты</a></li>
+      </ul>
+    </nav>
+
+    <!-- Кнопка темы -->
+    <button id="themeToggle" class="theme-toggle" aria-label="Переключить тему">
+      <svg class="sun-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="12" cy="12" r="5"></circle>
+        <line x1="12" y1="1" x2="12" y2="3"></line>
+        <line x1="12" y1="21" x2="12" y2="23"></line>
+        <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+        <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+        <line x1="1" y1="12" x2="3" y2="12"></line>
+        <line x1="21" y1="12" x2="23" y2="12"></line>
+        <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+        <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+      </svg>
+      <svg class="moon-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+      </svg>
+    </button>
+  </div>
+</header>
+
+<section id="home" class="hero">
+  <div class="container hero__inner">
+    <div class="hero__text">
+      <h1>Перезагрузим вашу технику — как новую</h1>
+      <p>Ремонт смартфонов, ноутбуков, принтеров и компьютеров в Санкт-Петербурге. Бесплатная удалённая диагностика, приём в мастерской, гарантия до 12 месяцев.</p>
+      <a href="#contacts" class="btn">Оставить заявку</a>
+    </div>
+    <div class="hero__image">
+      <img src="hero.jpg" alt="Рабочий стол мастера по ремонту техники" width="480" height="360">
+    </div>
+  </div>
+</section>
+
+<section id="about" class="section">
+  <div class="container">
+    <h2>О нас</h2>
+    <p class="about__text">
+      «Перезагрузка» — мастерская в Санкт-Петербурге, где технику не выбрасывают, а возвращают к жизни.
+      Мы ремонтируем смартфоны, ноутбуки, принтеры и компьютеры с 2016 года. За это время через наши руки
+      прошло больше 7000 устройств — от кнопочных телефонов до игровых ноутбуков и офисных МФУ. Работаем
+      без «развода на деньги»: сначала бесплатная диагностика, потом честная смета, и только после вашего
+      согласия — ремонт. Если деталь можно заменить, а не менять весь узел — мы так и сделаем.
+      Сначала пробуем решить проблему удалённо — по телефону или в переписке. Если не получается,
+      приглашаем в мастерскую на Лиговском, где всё сделаем быстро и под гарантию.
+    </p>
+    <ul class="features">
+      <li class="feature"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M13 2L3 14h7l-1 8 10-12h-7l1-8z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg><span>Удалённая диагностика</span></li>
+      <li class="feature"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6l7-3z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg><span>Гарантия до 12 месяцев</span></li>
+      <li class="feature"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="2"/><path d="M12 7v5l3 2" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span>Бесплатная диагностика</span></li>
+      <li class="feature"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M14 4l6 6-9 9H5v-6l9-9z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg><span>Приём в мастерской</span></li>
+    </ul>
+  </div>
+</section>
+
+<section id="services" class="section section--alt">
+  <div class="container">
+    <h2>Услуги</h2>
+    <div class="services">
+      <article class="card"><h3>Смартфоны и планшеты</h3><p>Замена экранов, аккумуляторов, разъёмов зарядки, восстановление после воды.</p></article>
+      <article class="card"><h3>Ноутбуки</h3><p>Чистка от пыли, замена термопасты, ремонт после залития, апгрейд SSD.</p></article>
+      <article class="card"><h3>Принтеры и МФУ</h3><p>Заправка картриджей, замена роликов, устранение замятия бумаги, ремонт плат.</p></article>
+      <article class="card"><h3>Компьютеры и моноблоки</h3><p>Диагностика, замена комплектующих, переустановка ОС, чистка от пыли.</p></article>
+    </div>
+  </div>
+</section>
+
+<section id="gallery" class="section">
+  <div class="container">
+    <h2>Наши работы</h2>
+    <div class="gallery">
+      <img src="work1.jpg" alt="Замена экрана смартфона" loading="lazy">
+      <img src="work2.jpg" alt="Чистка ноутбука от пыли" loading="lazy">
+      <img src="work3.jpg" alt="Заправка картриджа принтера" loading="lazy">
+      <img src="work4.jpg" alt="Ремонт компьютера" loading="lazy">
+    </div>
+  </div>
+</section>
+
+<section id="contacts" class="section section--alt">
+  <div class="container">
+    <h2>Связаться с нами</h2>
+    <div class="contacts">
+      <form id="contactForm" class="form" novalidate>
+        <p class="form__hint">Оставьте заявку — мастер свяжется с вами, чтобы обсудить проблему удалённо. Если не получится решить дистанционно, договоримся о приёме в мастерской.</p>
+        
+        <label for="name">Имя</label>
+        <input type="text" id="name" name="name" placeholder="Ваше имя" required>
+        
+        <label for="email">Email</label>
+        <input type="email" id="email" name="email" placeholder="you@example.com" required>
+        
+        <label for="message">Сообщение</label>
+        <textarea id="message" name="message" rows="4" placeholder="Опишите проблему с техникой" required></textarea>
+        
+        <button type="submit" class="btn">Отправить заявку</button>
+        <p id="formStatus" class="form__status" aria-live="polite"></p>
+      </form>
+      
+      <div class="contacts__info">
+        <p><strong>Телефон:</strong> <a href="tel:+79991234567">+7 (999) 123-45-67</a></p>
+        <p><strong>Email:</strong> <a href="mailto:info@perezagruzka.ru">info@perezagruzka.ru</a></p>
+        <p><strong>Адрес мастерской:</strong> Санкт-Петербург, Лиговский пр., 150</p>
+        <p><strong>Режим работы:</strong> ежедневно, 9:00–21:00</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- НОВЫЙ ПОДВАЛ (ФУТЕР) -->
+<footer class="footer">
+  <div class="container footer__inner">
+    <!-- Левая колонка -->
+    <div class="footer__col">
+      <div class="footer__logo">Перезагрузка</div>
+      <p class="footer__copy">© 2025 Мастерская «Перезагрузка».<br>Все права защищены.</p>
+    </div>
+
+    <!-- Центральная колонка -->
+    <div class="footer__col">
+      <h4 class="footer__title">Навигация</h4>
+      <ul class="footer__links">
+        <li><a href="#home">Главная</a></li>
+        <li><a href="#about">О нас</a></li>
+        <li><a href="#services">Услуги</a></li>
+        <li><a href="#contacts">Контакты</a></li>
+      </ul>
+    </div>
+
+    <!-- Правая колонка -->
+    <div class="footer__col">
+      <h4 class="footer__title">Связаться с нами</h4>
+      <p class="footer__contact"><a href="tel:+79991234567">+7 (999) 123-45-67</a></p>
+      <p class="footer__contact"><a href="mailto:info@perezagruzka.ru">info@perezagruzka.ru</a></p>
+      <div class="socials" style="margin-top: 12px;">
+        <a href="https://vk.com/" target="_blank" rel="noopener" aria-label="ВКонтакте">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M13.5 17c-5 0-8.2-3.6-8.4-9.5h2.6c.1 4.4 2 6.2 3.5 6.6V7.5h2.5v3.8c1.4-.2 2.8-1.7 3.3-3.8h2.5c-.4 2-1.6 3.5-2.7 4.1 1.1.5 2.5 1.8 3.1 4.4h-2.7c-.5-1.7-1.6-3-3-3.2V17h-.7z"/></svg>
+        </a>
+        <a href="https://t.me/" target="_blank" rel="noopener" aria-label="Telegram">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M21 4L3 11l5 2 2 6 3-4 5 3 3-14zM9 13l8-6-6 7-1 3-1-4z"/></svg>
+        </a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script>
+// --- ЛОГИКА ПЕРЕКЛЮЧЕНИЯ ТЕМЫ ---
+const themeToggle = document.getElementById('themeToggle');
+const htmlElement = document.documentElement;
+
+// Проверяем, есть ли сохраненная тема в памяти браузера
+const savedTheme = localStorage.getItem('theme');
+if (savedTheme === 'dark') {
+  htmlElement.classList.add('dark-theme');
+}
+
+// Обработчик клика по кнопке
+themeToggle.addEventListener('click', () => {
+  htmlElement.classList.toggle('dark-theme');
+  
+  // Сохраняем выбор пользователя
+  if (htmlElement.classList.contains('dark-theme')) {
+    localStorage.setItem('theme', 'dark');
+  } else {
+    localStorage.setItem('theme', 'light');
+  }
+});
+
+// --- ЛОГИКА ВАЛИДАЦИИ ФОРМЫ ---
+const form = document.getElementById('contactForm');
+const status = document.getElementById('formStatus');
+form.addEventListener('submit', function (e) {
+  e.preventDefault();
+  const name = form.name.value.trim();
+  const email = form.email.value.trim();
+  const message = form.message.value.trim();
+  status.className = 'form__status';
+  if (!name || !email || !message) {
+    status.textContent = 'Пожалуйста, заполните все поля.';
+    status.classList.add('error');
+    return;
+  }
+  const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+  if (!emailPattern.test(email)) {
+    status.textContent = 'Введите корректный email (пример: name@mail.ru).';
+    status.classList.add('error');
+    return;
+  }
+  status.textContent = 'Спасибо! Заявка отправлена — мастер свяжется с вами.';
+  status.classList.add('success');
+  form.reset();
+});
+</script>
+</body>
+</html>
